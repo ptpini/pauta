@@ -1,7 +1,7 @@
 /* Pauta — app de pauta de alimentación. Todo vive en este archivo; los datos se guardan en el celular. */
 (function () {
 "use strict";
-const APP_VERSION = "2.2.0";
+const APP_VERSION = "2.2.1";
 
 /* ================= Datos base ================= */
 const BUILTIN = [
@@ -563,7 +563,7 @@ function parseLabelText(t){
   const pick=(re,ex)=>{for(const l of lines){if(re.test(l)&&!(ex&&ex.test(l))){const n=nums(l);if(n.length)return n}}return null};
   const col=n=>{if(!n)return null;if(n.length>=2)return{a:n[swap?1:0],b:n[swap?0:1]};return has100?{a:n[0],b:null}:{a:null,b:n[0]}};
   const P=col(pick(/prote/)),C=col(pick(/h\.?\s*(de)?\s*c\b|hidrat|carbohid|h\.\s*de\s*c/,/az[uú]c/)),G=col(pick(/grasa\s*t|grasas?\s*\(|^grasas?\b|l[ií]pid|g\.\s*total/,/satur|trans|mono|poli/)),K=col(pick(/energ|kcal|calor/,/kj\b(?!.*kcal)/));
-  const pm=txt.match(/porci[oó]n[^\n]{0,40}?(\d+(?:[.,]\d+)?)\s*(g|gr|ml)\b/),pq=pm?num(pm[1]):null;
+  const pm=txt.match(/porci[oó]n[^\n]{0,40}?(\d+(?:[.,]\d+)?)\s*(g|gr|ml|9(?=\)))\b/),pq=pm?num(pm[1]):null;
   const ok=v=>v!=null&&v>=0&&v<=100?v:null;
   const per100={proteinas:ok(P&&P.a),carbohidratos:ok(C&&C.a),grasas:ok(G&&G.a),kcal:K&&K.a<=900?K.a:null};
   const perP={proteinas:P&&P.b,carbohidratos:C&&C.b,grasas:G&&G.b,kcal:K&&K.b};
