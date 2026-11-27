@@ -1,5 +1,5 @@
 /* Pauta — service worker: guarda la app en el celular para que abra sin internet. */
-const VERSION = "pauta-v2.2.1";
+const VERSION = "pauta-v2.2.2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,7 +22,7 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))));
 });
 
 self.addEventListener("activate", (e) => {
