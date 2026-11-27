@@ -1,7 +1,7 @@
 /* Pauta — app de pauta de alimentación. Todo vive en este archivo; los datos se guardan en el celular. */
 (function () {
 "use strict";
-const APP_VERSION = "2.0.2";
+const APP_VERSION = "2.2.0";
 
 /* ================= Datos base ================= */
 const BUILTIN = [
@@ -78,7 +78,67 @@ const BUILTIN = [
   {id:"sushi",name:"Sushi, 10 piezas (estimado)",cat:"otro",unit:"porción",base:1,def:1,p:14,c:75,g:7},
   {id:"ciabatta",name:"Ciabatta Castaño (unidad ~110 g, estimado)",cat:"carbo",unit:"unid",base:1,def:1,p:9.7,c:55,g:3.9},
   {id:"cacao",name:"Cacao amargo en polvo (cda 5 g)",cat:"otro",unit:"cda",base:1,def:1,p:1,c:0.6,g:0.7},
-  {id:"hamburguesa",name:"Hamburguesa con papas fritas (estimado)",cat:"otro",unit:"combo",base:1,def:1,p:35,c:110,g:45}
+  {id:"hamburguesa",name:"Hamburguesa con papas fritas (estimado)",cat:"otro",unit:"combo",base:1,def:1,p:35,c:110,g:45},
+  /* --- v2.2: alimentos individuales para armar mezclas --- */
+  {id:"pechuga_cruda",name:"Pechuga de pollo cruda",cat:"prote",unit:"g",base:100,def:150,p:23,c:0,g:1.5},
+  {id:"pavo",name:"Pechuga de pavo cocida",cat:"prote",unit:"g",base:100,def:120,p:29,c:0,g:1},
+  {id:"posta",name:"Vacuno magro cocido (posta, lomo liso)",cat:"prote",unit:"g",base:100,def:120,p:29,c:0,g:7},
+  {id:"cerdo_lomo",name:"Lomo de cerdo cocido",cat:"prote",unit:"g",base:100,def:120,p:27,c:0,g:5},
+  {id:"atun_aceite",name:"Atún en aceite (drenado)",cat:"prote",unit:"g",base:100,def:100,p:26,c:0,g:8},
+  {id:"sardinas",name:"Sardinas en salsa de tomate",cat:"prote",unit:"g",base:100,def:100,p:17,c:1,g:10},
+  {id:"camarones",name:"Camarones cocidos",cat:"prote",unit:"g",base:100,def:100,p:24,c:0,g:1},
+  {id:"choritos",name:"Choritos cocidos",cat:"prote",unit:"g",base:100,def:100,p:24,c:7,g:4.5},
+  {id:"tofu",name:"Tofu firme",cat:"prote",unit:"g",base:100,def:100,p:13,c:2,g:7},
+  {id:"queso_fresco",name:"Queso fresco",cat:"prote",unit:"g",base:100,def:50,p:17,c:3,g:18},
+  {id:"parmesano",name:"Queso parmesano rallado",cat:"grasa",unit:"g",base:100,def:10,p:38,c:4,g:29},
+  {id:"yogur_griego",name:"Yogurt griego natural sin azúcar",cat:"prote",unit:"g",base:100,def:150,p:9,c:4,g:5},
+  {id:"yogur_natural",name:"Yogurt natural sin azúcar",cat:"prote",unit:"g",base:100,def:150,p:3.5,c:4.7,g:3.3},
+  {id:"leche_entera",name:"Leche entera",cat:"prote",unit:"ml",base:100,def:200,p:3.2,c:4.8,g:3.2},
+  {id:"leche_semi",name:"Leche semidescremada",cat:"prote",unit:"ml",base:100,def:200,p:3.2,c:4.9,g:1.5},
+  {id:"arroz_crudo",name:"Arroz crudo (seco)",cat:"carbo",unit:"g",base:100,def:70,p:7,c:79,g:0.6},
+  {id:"fideos_crudos",name:"Fideos crudos (secos)",cat:"carbo",unit:"g",base:100,def:80,p:13,c:72,g:1.5},
+  {id:"pan_blanco",name:"Pan de molde blanco (rebanada 25 g)",cat:"carbo",unit:"reb.",base:1,def:2,p:2.2,c:12,g:0.8},
+  {id:"pan_pita",name:"Pan pita (unidad 60 g)",cat:"carbo",unit:"unid",base:1,def:1,p:5.4,c:33,g:0.7},
+  {id:"harina",name:"Harina de trigo",cat:"carbo",unit:"g",base:100,def:30,p:10,c:73,g:1},
+  {id:"cereal",name:"Cereal tipo corn flakes",cat:"carbo",unit:"g",base:100,def:40,p:7,c:84,g:0.9},
+  {id:"granola",name:"Granola",cat:"carbo",unit:"g",base:100,def:40,p:10,c:60,g:16},
+  {id:"pasas",name:"Pasas",cat:"carbo",unit:"g",base:100,def:30,p:3,c:79,g:0.5},
+  {id:"pina",name:"Piña",cat:"carbo",unit:"g",base:100,def:150,p:0.5,c:12,g:0.1},
+  {id:"melon",name:"Melón",cat:"carbo",unit:"g",base:100,def:200,p:0.8,c:8,g:0.2},
+  {id:"mango",name:"Mango",cat:"carbo",unit:"g",base:100,def:150,p:0.8,c:15,g:0.4},
+  {id:"arandanos",name:"Arándanos",cat:"carbo",unit:"g",base:100,def:100,p:0.7,c:12,g:0.3},
+  {id:"frambuesas",name:"Frambuesas",cat:"carbo",unit:"g",base:100,def:100,p:1.2,c:5.4,g:0.7},
+  {id:"miel",name:"Miel (cda 20 g)",cat:"carbo",unit:"cda",base:1,def:1,p:0.1,c:16,g:0},
+  {id:"azucar",name:"Azúcar (cdta 5 g)",cat:"carbo",unit:"cdta",base:1,def:1,p:0,c:5,g:0},
+  {id:"mermelada",name:"Mermelada (cda 20 g)",cat:"carbo",unit:"cda",base:1,def:1,p:0.1,c:12,g:0},
+  {id:"manjar",name:"Manjar (cda 20 g)",cat:"carbo",unit:"cda",base:1,def:1,p:1.4,c:11,g:1.5},
+  {id:"chocolate",name:"Chocolate de leche",cat:"otro",unit:"g",base:100,def:25,p:7.6,c:59,g:30},
+  {id:"choco_amargo",name:"Chocolate amargo 70 %",cat:"grasa",unit:"g",base:100,def:20,p:8,c:36,g:42},
+  {id:"espinaca",name:"Espinaca",cat:"otro",unit:"g",base:100,def:100,p:2.9,c:1.4,g:0.4},
+  {id:"pimenton",name:"Pimentón",cat:"otro",unit:"g",base:100,def:100,p:1,c:4.5,g:0.3},
+  {id:"champinones",name:"Champiñones",cat:"otro",unit:"g",base:100,def:100,p:3.1,c:2.3,g:0.3},
+  {id:"coliflor",name:"Coliflor",cat:"otro",unit:"g",base:100,def:150,p:1.9,c:3,g:0.3},
+  {id:"porotos_verdes",name:"Porotos verdes",cat:"otro",unit:"g",base:100,def:150,p:1.8,c:4.3,g:0.2},
+  {id:"betarraga",name:"Betarraga cocida",cat:"otro",unit:"g",base:100,def:100,p:1.7,c:8,g:0.2},
+  {id:"cebolla",name:"Cebolla",cat:"otro",unit:"g",base:100,def:50,p:1.1,c:7.6,g:0.1},
+  {id:"repollo",name:"Repollo",cat:"otro",unit:"g",base:100,def:100,p:1.3,c:3.3,g:0.1},
+  {id:"apio",name:"Apio",cat:"otro",unit:"g",base:100,def:100,p:0.7,c:1.4,g:0.2},
+  {id:"zapallo",name:"Zapallo cocido",cat:"otro",unit:"g",base:100,def:150,p:0.7,c:4.9,g:0.1},
+  {id:"almendras",name:"Almendras",cat:"grasa",unit:"g",base:100,def:15,p:21,c:10,g:50},
+  {id:"chia",name:"Semillas de chía",cat:"grasa",unit:"g",base:100,def:10,p:17,c:8,g:31},
+  {id:"mantequilla",name:"Mantequilla",cat:"grasa",unit:"g",base:100,def:10,p:0.9,c:0.1,g:81},
+  {id:"crema",name:"Crema de leche",cat:"grasa",unit:"ml",base:100,def:30,p:2.1,c:3,g:35},
+  {id:"aceitunas",name:"Aceitunas",cat:"grasa",unit:"g",base:100,def:30,p:0.8,c:3,g:11},
+  {id:"ketchup",name:"Ketchup (cda 15 g)",cat:"otro",unit:"cda",base:1,def:1,p:0.2,c:4,g:0},
+  {id:"mostaza",name:"Mostaza (cdta 5 g)",cat:"otro",unit:"cdta",base:1,def:1,p:0.2,c:0.3,g:0.2},
+  {id:"salsa_tomate",name:"Salsa de tomate",cat:"otro",unit:"g",base:100,def:60,p:1.3,c:6,g:0.3},
+  {id:"soya",name:"Salsa de soya (cda 15 ml)",cat:"otro",unit:"cda",base:1,def:1,p:1.3,c:0.8,g:0},
+  {id:"bebida",name:"Bebida normal (lata 350 ml)",cat:"otro",unit:"lata",base:1,def:1,p:0,c:37,g:0},
+  {id:"bebida_zero",name:"Bebida zero (lata 350 ml)",cat:"otro",unit:"lata",base:1,def:1,p:0,c:0,g:0},
+  {id:"jugo",name:"Jugo de fruta (vaso 250 ml)",cat:"otro",unit:"vaso",base:1,def:1,p:1,c:26,g:0.3},
+  {id:"cerveza",name:"Cerveza (lata 350 ml, alcohol contado como carbos)",cat:"otro",unit:"lata",base:1,def:1,p:1.6,c:36,g:0},
+  {id:"vino",name:"Vino (copa 150 ml, alcohol contado como carbos)",cat:"otro",unit:"copa",base:1,def:1,p:0.1,c:31,g:0},
+  {id:"cafe",name:"Café o té sin azúcar",cat:"otro",unit:"taza",base:1,def:1,p:0.3,c:0,g:0}
 ];
 const CAT_LABEL = {prote:"Proteína",carbo:"Carbo",grasa:"Grasa",otro:"Otro"};
 const TYPES = {
@@ -99,7 +159,7 @@ const CEN_ENTRENO = [
 ];
 const TEMPLATES = {
   semana:[
-    {key:"des",name:"Desayuno",time:"8:00 · trabajo",options:[
+    {key:"des",name:"Desayuno",time:"Mañana",options:[
       {id:"base",label:"Leche con avena",items:[["leche",400],["avena",60]]},
       {id:"ciabatta",label:"Ciabatta jamón y queso",items:[["ciabatta",1],["jamon_cerdo",2],["queso",2]]},
       {id:"overnight",label:"Avena choco-frutilla",items:[["avena",50],["leche",300],["yogur_sp",1],["cacao",1],["frutillas",100]]},
@@ -108,7 +168,7 @@ const TEMPLATES = {
       {id:"wrap",label:"Wrap quesillo-jamón",items:[["tortilla",2],["quesillo_l",100],["jamon_pavo",4],["palta",30]]}
     ]},
     {key:"alm",name:"Almuerzo",time:"11:00",note:"Verduras a gusto",options:ALM_ENTRENO},
-    {key:"pre",name:"Pre-entreno",time:"1:15 pm",items:[["leche",400],["avena",20],["platano",1]]},
+    {key:"pre",name:"Pre-entreno",time:"Antes de entrenar",items:[["leche",400],["avena",20],["platano",1]]},
     {key:"post",name:"Post-entreno",time:"Al terminar en el gym",items:[["leche",200],["scoop",1]]},
     {key:"cen",name:"Cena",time:"Noche",note:"Verduras a gusto",options:CEN_ENTRENO}
   ],
@@ -120,7 +180,7 @@ const TEMPLATES = {
     {key:"noc",name:"Noche",time:"9:30 pm",items:[["leche",400]]}
   ],
   descanso:[
-    {key:"des",name:"Desayuno",time:"8:00 · trabajo",options:[
+    {key:"des",name:"Desayuno",time:"Mañana",options:[
       {id:"atun",label:"Sándwich de atún",items:[["atun",1],["pan",3],["platano",1]]},
       {id:"huevos",label:"Huevos con pan",items:[["huevo",3],["pan",3],["platano",1]]},
       {id:"yogurt",label:"Yogurt con avena",items:[["yogur_sp",2],["avena",30],["platano",1]]},
@@ -132,7 +192,7 @@ const TEMPLATES = {
       {id:"wrap",label:"Wrap quesillo-jamón",items:[["tortilla",2],["quesillo_l",100],["jamon_pavo",4],["palta",30]]},
       {id:"ciabatta",label:"Ciabatta jamón y queso",items:[["ciabatta",1],["jamon_cerdo",2],["queso",2]]}
     ]},
-    {key:"alm",name:"Almuerzo",time:"10:30 – 11:30",note:"Verduras a gusto",options:[
+    {key:"alm",name:"Almuerzo",time:"Mediodía",note:"Verduras a gusto",options:[
       {id:"arroz",label:"Con arroz",items:[["pechuga",170],["arroz",130],["aceite",1]]},
       {id:"lentejas",label:"Con lentejas",items:[["pechuga",170],["lentejas",150],["aceite",1]]},
       {id:"papas",label:"Con papas",items:[["pechuga",170],["papas",200],["aceite",1]]}
@@ -155,7 +215,7 @@ const TEMPLATES = {
   ]
 };
 const DEFAULT_CONFIG = {
-  targets:{semana:{p:190,c:250,g:65},finde:{p:190,c:250,g:65},descanso:{p:190,c:170,g:55}},
+  targets:{semana:{p:190,c:220,g:65},finde:{p:190,c:220,g:65},descanso:{p:190,c:130,g:60}},
   weekMap:{0:"finde",1:"semana",2:"descanso",3:"semana",4:"descanso",5:"semana",6:"finde"},
   carbAdjust:0, adjustLog:[]
 };
@@ -319,7 +379,7 @@ function equiv(it,o){const f=food(it.f);const key=f.cat==="carbo"?"c":"p";const 
 function renderHoy(){
   const d=dayDoc(S.date),type=d.type,t=targetForDay(d);
   const all=sum(d.meals.map(mealMacro)),eat=sum(d.meals.filter(m=>m.done).map(mealMacro));
-  let h='<div class="daynav"><button class="iconbtn" type="button" data-nav="-1" aria-label="Día anterior">'+I.left+'</button><div class="mid">'+
+  let h=planBanner()+'<div class="daynav"><button class="iconbtn" type="button" data-nav="-1" aria-label="Día anterior">'+I.left+'</button><div class="mid">'+
     '<select class="typesel '+type+'" id="typeSel" aria-label="Tipo de día">'+Object.keys(TYPES).map(k=>'<option value="'+k+'"'+(k===type?' selected':'')+'>'+TYPES[k].label+'</option>').join("")+'</select></div>'+
     '<button class="iconbtn" type="button" data-nav="1" aria-label="Día siguiente">'+I.right+'</button></div>';
   h+=weekStrip(S.date);
@@ -479,7 +539,7 @@ async function readLabel(images,signal,prompt){
   const text=(data&&data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
   const j=parseJSONLoose(text);if(!j)throw{code:"parse"};return j;
 }
-const SCAN_ERR={offline:"Sin conexión a internet. El lector necesita internet; los datos los puedes llenar a mano.",key:"La clave de Anthropic no es válida. Revísala en Ajustes.",model:"El modelo configurado no existe. Revisa el nombre en Ajustes.",credit:"Tu cuenta de Anthropic no tiene saldo. Carga crédito en console.anthropic.com.",busy:"El servicio está ocupado. Prueba en un momento.",parse:"No entendí bien la etiqueta. Prueba con una foto más cerca y derecha.",other:"Hubo un problema al leer la foto."};
+const SCAN_ERR={ocr:"No pude leer la tabla. Prueba con una foto más derecha, de cerca y con buena luz, o copia los números a mano.",offline:"Sin conexión a internet. El lector necesita internet; los datos los puedes llenar a mano.",key:"La clave de Anthropic no es válida. Revísala en Ajustes.",model:"El modelo configurado no existe. Revisa el nombre en Ajustes.",credit:"Tu cuenta de Anthropic no tiene saldo. Carga crédito en console.anthropic.com.",busy:"El servicio está ocupado. Prueba en un momento.",parse:"No entendí bien la etiqueta. Prueba con una foto más cerca y derecha.",other:"Hubo un problema al leer la foto."};
 function nn(v){const x=typeof v==="string"?parseFloat(v.replace(",",".")):v;return typeof x==="number"&&isFinite(x)?x:null}
 function scanToFood(r){
   const ok=o=>o&&nn(o.proteinas)!=null;const per100=ok(r.por100)?r.por100:null,perP=ok(r.por_porcion)?r.por_porcion:null;
@@ -490,13 +550,56 @@ function scanToFood(r){
   return o;
 }
 
+/* ---- lector de tablas sin clave (OCR en el celular) ---- */
+function prepOcr(src){const k=Math.min(2,1800/Math.max(src.width,src.height)),cv=document.createElement("canvas");cv.width=Math.round(src.width*k);cv.height=Math.round(src.height*k);
+  const x=cv.getContext("2d");x.drawImage(src,0,0,cv.width,cv.height);const im=x.getImageData(0,0,cv.width,cv.height),d=im.data;
+  for(let i=0;i<d.length;i+=4){let v=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];v=Math.max(0,Math.min(255,(v-128)*1.6+128));d[i]=d[i+1]=d[i+2]=v}
+  x.putImageData(im,0,0);return cv}
+function parseLabelText(t){
+  const txt=t.toLowerCase().replace(/[|\[\]]/g," "),lines=txt.split(/[\n;]/).map(l=>l.trim()).filter(Boolean);
+  const nums=l=>(l.replace(/(\d)\s*[,.]\s*(\d)/g,"$1.$2").replace(/\([^)]*\)/g," ").match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(x=>x<1000);
+  const head=lines.find(l=>/100\s*(g|ml)/.test(l)&&/porci/.test(l)),swap=!!head&&head.indexOf("porci")<head.search(/100\s*(g|ml)/);
+  const has100=/100\s*(g|ml)/.test(txt);
+  const pick=(re,ex)=>{for(const l of lines){if(re.test(l)&&!(ex&&ex.test(l))){const n=nums(l);if(n.length)return n}}return null};
+  const col=n=>{if(!n)return null;if(n.length>=2)return{a:n[swap?1:0],b:n[swap?0:1]};return has100?{a:n[0],b:null}:{a:null,b:n[0]}};
+  const P=col(pick(/prote/)),C=col(pick(/h\.?\s*(de)?\s*c\b|hidrat|carbohid|h\.\s*de\s*c/,/az[uú]c/)),G=col(pick(/grasa\s*t|grasas?\s*\(|^grasas?\b|l[ií]pid|g\.\s*total/,/satur|trans|mono|poli/)),K=col(pick(/energ|kcal|calor/,/kj\b(?!.*kcal)/));
+  const pm=txt.match(/porci[oó]n[^\n]{0,40}?(\d+(?:[.,]\d+)?)\s*(g|gr|ml)\b/),pq=pm?num(pm[1]):null;
+  const ok=v=>v!=null&&v>=0&&v<=100?v:null;
+  const per100={proteinas:ok(P&&P.a),carbohidratos:ok(C&&C.a),grasas:ok(G&&G.a),kcal:K&&K.a<=900?K.a:null};
+  const perP={proteinas:P&&P.b,carbohidratos:C&&C.b,grasas:G&&G.b,kcal:K&&K.b};
+  const sellos=[...new Set((txt.match(/alto en (az[uú]cares|grasas saturadas|sodio|calor[ií]as)/g)||[]).map(s=>s.toUpperCase()))];
+  const missing=[[per100.proteinas,"proteína"],[per100.carbohidratos,"carbos"],[per100.grasas,"grasa"]].filter(x=>x[0]==null).map(x=>x[1]);
+  const use100=per100.proteinas!=null;
+  const src=use100?per100:perP;
+  const P_=nn(src.proteinas),C_=nn(src.carbohidratos)||0,G_=nn(src.grasas)||0,top=Math.max((P_||0)*4,C_*4,G_*9);
+  return{es_etiqueta:P_!=null,nombre:"",tipo:top<12?"otro":top===(P_||0)*4?"prote":top===C_*4?"carbo":"grasa",unidad:/100\s*ml/.test(txt)||(pm&&pm[2]==="ml")?"ml":"g",porcion:{cantidad:pq},
+    por100:use100?Object.assign({},per100,{carbohidratos:per100.carbohidratos||0,grasas:per100.grasas||0}):null,por_porcion:use100?null:perP,sellos,
+    notas:"Lectura básica sin IA: compara cada número con la etiqueta."+(missing.length&&use100?" No alcancé a leer: "+missing.join(", ")+". Complétalo a mano.":"")}}
+async function ocrLabel(imgs,signal,onP){
+  if(!window.Tesseract){try{await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js")}catch(e){throw{code:"offline"}}}
+  const worker=await Tesseract.createWorker("spa",1,{logger:m=>{if(m.status==="recognizing text"&&onP)onP(Math.round(m.progress*100))}});
+  const kill=()=>{try{worker.terminate()}catch(e){}};if(signal)signal.addEventListener("abort",kill);
+  let text="";
+  try{for(const im of imgs){if(signal&&signal.aborted)throw{code:"cancelled"};const r=await worker.recognize(prepOcr(im.canvas));text+="\n"+r.data.text}}
+  catch(e){if(signal&&signal.aborted)throw{code:"cancelled"};throw e&&e.code?e:{code:"ocr"}}
+  finally{kill()}
+  return parseLabelText(text);
+}
+/* ---- plan de recomposición (27 nov 2026) ---- */
+function planBanner(){if(S.meta.plan2711)return"";
+  return'<div class="banner" style="border-color:var(--accent)"><div style="flex:1"><b>Plan nuevo: bajar grasa y ganar músculo</b><div class="note">Entreno 190 g proteína · 220 g carbos · 65 g grasa (+38 g de carbos al marcar 30 min de bici con intervalos). Descanso 190 · 130 · 60. Meta 74 kg.</div><div class="actions" style="margin-top:8px"><button class="btn primary" type="button" id="applyPlan">Aplicar plan</button><button class="btn ghost" type="button" id="skipPlan">Ahora no</button></div></div></div>'}
+function applyPlan(){const c=S.config,keep=clone(c);
+  c.targets={semana:{p:190,c:220,g:65},finde:{p:190,c:220,g:65},descanso:{p:190,c:130,g:60}};c.carbAdjust=0;c.cardioBack=0.5;
+  c.goal={w:74,date:(c.goal&&c.goal.date&&c.goal.date>"2027-03-01")?c.goal.date:"2027-07-15"};(c.adjustLog=c.adjustLog||[]).push(todayISO()+": plan de recomposición (bajar grasa y ganar músculo)");
+  S.meta.plan2711=1;persist();render();toast('Plan aplicado. Revisa en Ajustes qué días descansas y marca la bici cada día de entreno.',()=>{S.config=keep;delete S.meta.plan2711;persist();render()})}
+
 /* ================= Ficha de alimento ================= */
 function foodSheet(id,opts){
   opts=opts||{};const f=id?clone(S.custom[id]):{id:"c_"+uid(),name:"",cat:"prote",unit:"g",base:100,def:100,p:0,c:0,g:0};if(opts.prefill)Object.assign(f,opts.prefill);
   const hasKey=!!S.settings.apiKey;
   const scanHtml=id?'':(hasKey
     ?'<div class="scan"><label class="scanbtn">'+I.cam+' Leer etiqueta con foto<input type="file" id="scanFile" accept="image/*" multiple></label><div class="st muted" id="scanSt">Saca una foto derecha a la tabla de información nutricional (puedes sumar otra del frente). Lleno los datos y tú los revisas.</div></div>'
-    :'<div class="scan"><div class="st muted">Para leer etiquetas con foto, agrega tu clave de Anthropic en Ajustes. Mientras tanto, copia los datos a mano.</div><button class="btn" type="button" id="goKey">Configurar lector</button></div>');
+    :'<div class="scan"><label class="scanbtn">'+I.cam+' Leer tabla nutricional con foto<input type="file" id="scanFile" accept="image/*"></label><div class="st muted" id="scanSt">Modo básico, sin clave: lee los números de la tabla en tu celular. Saca la foto derecha, de cerca y con buena luz. La primera vez descarga el lector (unos 5 MB).</div><button class="mini" type="button" id="goKey">Usar Claude, más preciso (necesita clave)</button></div>');
   openSheet('<h2>'+(id?'Editar alimento':'Nuevo alimento')+'</h2>'+scanHtml+
     '<label class="field">Nombre<input id="fN" value="'+esc(f.name)+'" placeholder="Ej: Yogurt Colún Protein"></label>'+
     '<div class="grid2"><label class="field">Tipo<select id="fC">'+Object.keys(CAT_LABEL).map(k=>'<option value="'+k+'"'+(k===f.cat?' selected':'')+'>'+CAT_LABEL[k]+'</option>').join("")+'</select></label>'+
@@ -517,14 +620,14 @@ function foodSheet(id,opts){
       if(!imgs.length){st.textContent="No pude abrir esa foto. Prueba con otra.";return}
       const th=h.querySelector("#thumbs");imgs.forEach(x=>th.appendChild(x.canvas));
       ctl=new AbortController();const my=ctl;
-      h.querySelector("#stTxt").textContent="Leyendo la etiqueta…";
+      h.querySelector("#stTxt").textContent=hasKey?"Leyendo la etiqueta…":"Preparando el lector…";
       const stop=document.createElement("button");stop.type="button";stop.className="mini";stop.textContent="Detener";stop.onclick=()=>my.abort();st.appendChild(stop);
       try{
-        const r=await readLabel(imgs,my.signal);
+        const r=hasKey?await readLabel(imgs,my.signal):await ocrLabel(imgs.slice(0,1),my.signal,pc=>{const el=h.querySelector("#stTxt");if(el)el.textContent="Leyendo la tabla… "+pc+" %"});
         if(!r||r.es_etiqueta===false){st.textContent="No veo una tabla nutricional en esa foto. Prueba de nuevo enfocando la tabla.";return}
         const o=scanToFood(r);if(!o){st.textContent="No pude leer los números de la tabla. Prueba con una foto más cerca y con buena luz.";return}
         const set=(sel,val)=>{const el=h.querySelector(sel);if(el)el.value=String(val).replace(".",",")};
-        set("#fN",o.name);h.querySelector("#fC").value=o.cat;h.querySelector("#fU").value=o.unit;set("#fB",o.base);set("#fD",o.def);set("#fP",o.p);set("#fCa",o.c);set("#fG",o.g);
+        if(o.name)set("#fN",o.name);h.querySelector("#fC").value=o.cat;h.querySelector("#fU").value=o.unit;set("#fB",o.base);set("#fD",o.def);set("#fP",o.p);set("#fCa",o.c);set("#fG",o.g);
         f.sellos=o.sellos;f.kcalLabel=o.kcal;f.src="foto";
         const calc=o.p*4+o.c*4+o.g*9,off=o.kcal&&calc?Math.abs(calc-o.kcal)/o.kcal:0;
         st.innerHTML='<div style="display:flex;flex-direction:column;gap:6px;width:100%"><b>Listo. Revisa que calce con la etiqueta y guarda.</b>'+
@@ -586,14 +689,19 @@ function chart(points,unit,color){
     '<text x="'+pl+'" y="'+(H-8)+'" font-size="12" fill="var(--muted)">'+lbl(points[0].d)+'</text><text x="'+(W-pr)+'" y="'+(H-8)+'" font-size="12" text-anchor="end" fill="var(--muted)">'+lbl(points[points.length-1].d)+'</text></svg>';
 }
 function advice(){
-  const w=entries().filter(e=>e.w).map(e=>({d:e.d,v:e.w}));
+  const es=entries(),w=es.filter(e=>e.w).map(e=>({d:e.d,v:e.w}));
   const recent=w.filter(p=>parseISO(p.d)>=parseISO(addDays(todayISO(),-21)));
   if(recent.length<2||(parseISO(recent[recent.length-1].d)-parseISO(recent[0].d))/864e5<10)
-    return{cls:"",html:"Necesito al menos 2 semanas de pesajes para decirte si vas al ritmo correcto. Pésate los lunes a las 6:00, antes de comer, en la misma pesa del gym."};
-  const s=slope(recent),cur=recent[recent.length-1].v,pct=-s/cur*100;
-  if(-s<0.6)return{cls:"warn",html:"Estás bajando <b>"+f1(-s)+" kg por semana</b> ("+f1(pct)+"% de tu peso). Para llegar a febrero conviene entre 0,7 y 0,9 kg por semana.",act:-40,actLbl:"Quitar 40 g de carbos por día"};
-  if(-s>1)return{cls:"warn",html:"Estás bajando <b>"+f1(-s)+" kg por semana</b> ("+f1(pct)+"% de tu peso). Es más de 1 kg por semana: muy rápido, arriesgas músculo.",act:40,actLbl:"Sumar 40 g de carbos por día"};
-  return{cls:"ok",html:"Estás bajando <b>"+f1(-s)+" kg por semana</b> ("+f1(pct)+"% de tu peso). Vas en el rango para febrero: no cambies nada."};
+    return{cls:"",html:"Necesito al menos 2 semanas de pesajes para decirte si vas al ritmo correcto. Pésate cada mañana en ayunas, después del baño, siempre en la misma pesa."};
+  const s=slope(recent),cur=recent[recent.length-1].v,pct=-s/cur*100,loss=-s;
+  const wc=es.filter(e=>e.c&&parseISO(e.d)>=parseISO(addDays(todayISO(),-35))).map(e=>({d:e.d,v:e.c})),cs=wc.length>1&&(parseISO(wc[wc.length-1].d)-parseISO(wc[0].d))/864e5>=10?slope(wc):null;
+  const txt="Estás bajando <b>"+f1(loss)+" kg por semana</b> ("+f1(pct)+"% de tu peso). ";
+  if(loss>0.8)return{cls:"warn",html:txt+"Es más rápido de lo que conviene para bajar grasa y ganar músculo a la vez.",act:30,actLbl:"Sumar 30 g de carbos por día"};
+  if(loss<0.25){
+    if(cs!=null&&cs<=-0.25)return{cls:"ok",html:txt+"Tu peso casi no se mueve, pero la cintura baja <b>"+f1(-cs)+" cm por semana</b>: estás perdiendo grasa y ganando músculo. No cambies nada."};
+    return{cls:"warn",html:txt+"Para bajar grasa sin perder músculo conviene entre 0,3 y 0,6 kg por semana."+(cs==null?" Si además anotas la cintura cada 2 semanas, puedo ver si estás ganando músculo aunque el peso no baje.":""),act:-30,actLbl:"Quitar 30 g de carbos por día"};
+  }
+  return{cls:"ok",html:txt+"Vas en el rango para bajar grasa y ganar músculo: no cambies nada."};
 }
 function adherence(){
   let done=0,total=0;for(let i=0;i<7;i++){const ds=addDays(todayISO(),-i),d=S.days[ds];if(d&&d.t){const ms=d.meals.filter(m=>!m.extra);total+=ms.length;done+=ms.filter(m=>m.done).length}}
@@ -872,6 +980,8 @@ document.addEventListener("click",e=>{
     else{cfg.carbAdjust=(cfg.carbAdjust||0)+Number(val);cfg.adjustLog.push(todayISO()+": "+(Number(val)>0?"+":"")+val+" g de carbos por día (queda en "+cfg.carbAdjust+" g)")}
     persist();render();toast('Meta de carbos actualizada. Usa "Cuadrar lo que queda" para ajustar las porciones.');return}
   if(ds.save){saveMealSheet(ds.save);return}
+  if(b.id==="applyPlan"){applyPlan();return}
+  if(b.id==="skipPlan"){S.meta.plan2711=1;persist();render();toast("Lo puedes ajustar cuando quieras en Ajustes → Metas.");return}
   switch(b.id){
     case "barFood":scanSheet();return;
     case "onFood":onlineSheet(foodQuery,null);return;
